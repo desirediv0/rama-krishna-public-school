@@ -1,0 +1,188 @@
+{
+  "slider": [
+    {
+      "src": "/images/slider/slide-1.webp",
+      "width": 1600,
+      "height": 720
+    },
+    {
+      "src": "/images/slider/slide-2.webp",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "src": "/images/slider/slide-3.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/images/slider/slide-4.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/images/slider/slide-5.webp",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "src": "/images/slider/slide-6.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "src": "/images/slider/slide-7.webp",
+      "width": 1280,
+      "height": 575
+    },
+    {
+      "src": "/images/slider/slide-8.webp",
+      "width": 1600,
+      "height": 720
+    },
+    {
+      "src": "/images/slider/slide-9.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "src": "/images/slider/slide-10.webp",
+      "width": 1600,
+      "height": 1200
+    }
+  ],
+  "campus": {
+    "principal-shevata-puri": {
+      "src": "/images/campus/principal-shevata-puri.webp",
+      "width": 1260,
+      "height": 1338
+    },
+    "founder-balbir-singh": {
+      "src": "/images/campus/founder-balbir-singh.webp",
+      "width": 623,
+      "height": 504
+    },
+    "campus": {
+      "src": "/images/campus/campus.webp",
+      "width": 1280,
+      "height": 853
+    },
+    "library": {
+      "src": "/images/campus/library.webp",
+      "width": 720,
+      "height": 937
+    },
+    "infirmary": {
+      "src": "/images/campus/infirmary.webp",
+      "width": 678,
+      "height": 452
+    },
+    "houses": {
+      "src": "/images/campus/houses.webp",
+      "width": 960,
+      "height": 1280
+    },
+    "transport": {
+      "src": "/images/campus/transport.webp",
+      "width": 649,
+      "height": 523
+    },
+    "chemistry-lab": {
+      "src": "/images/campus/chemistry-lab.webp",
+      "width": 1200,
+      "height": 1600
+    },
+    "biology-lab": {
+      "src": "/images/campus/biology-lab.webp",
+      "width": 1280,
+      "height": 960
+    },
+    "physics-lab": {
+      "src": "/images/campus/physics-lab.webp",
+      "width": 1280,
+      "height": 960
+    },
+    "smart-class": {
+      "src": "/images/campus/smart-class.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "art-craft": {
+      "src": "/images/campus/art-craft.webp",
+      "width": 1600,
+      "height": 1204
+    },
+    "music-room": {
+      "src": "/images/campus/music-room.webp",
+      "width": 900,
+      "height": 1600
+    },
+    "vision-mission": {
+      "src": "/images/campus/vision-mission.webp",
+      "width": 140,
+      "height": 140
+    },
+    "latest-updates": {
+      "src": "/images/campus/latest-updates.webp",
+      "width": 140,
+      "height": 140
+    },
+    "clubs": {
+      "src": "/images/campus/clubs.webp",
+      "width": 140,
+      "height": 140
+    },
+    "security": {
+      "src": "/images/campus/security.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "founder-ramkala-davi": {
+      "src": "/images/campus/founder-ramkala-davi.webp",
+      "width": 614,
+      "height": 504
+    },
+    "director-parveen-yadav": {
+      "src": "/images/campus/director-parveen-yadav.webp",
+      "width": 1600,
+      "height": 1067
+    }
+  },
+  "logo": {
+    "src": "/images/logo.webp",
+    "width": 240,
+    "height": 263
+  },
+  "achievements": [
+    {
+      "src": "/images/achievements/1.webp",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "src": "/images/achievements/2.webp",
+      "width": 1280,
+      "height": 854
+    },
+    {
+      "src": "/images/achievements/3.webp",
+      "width": 1280,
+      "height": 854
+    },
+    {
+      "src": "/images/achievements/4.webp",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "src": "/images/achievements/5.webp",
+      "width": 1021,
+      "height": 638
+    },
+    {
+      "src": "/images/achievements/7.webp",
+      "width": 1280,
+      "height": 960
+    }
+  ]
+}

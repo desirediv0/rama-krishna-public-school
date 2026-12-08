@@ -1,0 +1,29 @@
+# Apache / Hostinger: clean URLs and redirects from the old website.
+Options -Indexes
+DirectorySlash Off
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^aboutCampus/?$ /about-campus [R=301,L]
+RewriteRule ^schoolTour/?$ /school-tour [R=301,L]
+RewriteRule ^video/?$ /school-tour [R=301,L]
+RewriteRule ^admissionProcess/?$ /admission-process [R=301,L]
+RewriteRule ^admissionInstructions/?$ /admission-instructions [R=301,L]
+RewriteRule ^feeStructure/?$ /fee-structure [R=301,L]
+RewriteRule ^admissionForm/?$ /admission-form [R=301,L]
+RewriteRule ^enquiryForm/?$ /admission-enquiry [R=301,L]
+RewriteRule ^curriculamdetails/?$ /curriculum [R=301,L]
+RewriteRule ^newsEvents/?$ /news-events [R=301,L]
+RewriteRule ^coCurricular/?$ /co-curricular [R=301,L]
+RewriteRule ^circular/?$ /circulars-notices [R=301,L]
+RewriteRule ^ptm/?$ /ptms [R=301,L]
+RewriteRule ^schoolTimings/?$ /school-timings [R=301,L]
+RewriteRule ^holidayCalendar/?$ /holiday-calendar [R=301,L]
+RewriteRule ^transport/?$ /transport-information [R=301,L]
+RewriteRule ^uniformBooks/?$ /uniform-books [R=301,L]
+RewriteRule ^disclosure/?$ /public-disclosure [R=301,L]
+RewriteRule ^contact1/?$ /contact [R=301,L]
+RewriteRule ^referAfriend/?$ /refer-a-friend [R=301,L]
+RewriteRule ^moreextrafeature/?$ /co-curricular [R=301,L]
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
