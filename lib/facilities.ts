@@ -1,3 +1,4 @@
+import { type LucideIcon } from 'lucide-react'
 import {
   AirVent,
   ArrowUpDown,
@@ -17,15 +18,13 @@ import {
   Sparkles,
   TestTubes,
   Trophy,
-  type LucideIcon,
-} from 'lucide-react'
+} from '@/components/ui/color-icons'
 import images from './data/images.json'
 
 type Image = { src: string; width: number; height: number }
 export type Facility = { slug: string; name: string; icon: LucideIcon; text: string; image?: Image }
 
 const c = images.campus
-const ask = 'Please contact the school office for details.'
 
 export const facilities: Facility[] = [
   {
@@ -107,8 +106,18 @@ export const facilities: Facility[] = [
     icon: Trophy,
     text: 'Basketball, football, taekwondo, skating, badminton, yoga and cricket, with indoor games and a playground of over 34,000 sq ft.',
   },
-  { slug: 'elevator', name: 'Elevator', icon: ArrowUpDown, text: ask },
-  { slug: 'ac-rooms', name: 'AC Rooms', icon: AirVent, text: ask },
+  {
+    slug: 'elevator',
+    name: 'Elevator',
+    icon: ArrowUpDown,
+    text: 'The school campus has an elevator, which makes moving between floors easier for those who find stairs difficult.',
+  },
+  {
+    slug: 'ac-rooms',
+    name: 'AC Rooms',
+    icon: AirVent,
+    text: 'Air-conditioned rooms give students a comfortable place to learn during the hot months.',
+  },
   {
     slug: 'ac-buses',
     name: 'AC Buses',

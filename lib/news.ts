@@ -36,7 +36,7 @@ const notices: NewsItem[] = [
     category: 'Circular',
     summary: 'Parent-Teacher Meeting for Term I examination 2026–27, on Saturday 10 October 2026.',
     body: [],
-    href: '/circulars-notices',
+    href: '/curriculum',
   },
   {
     slug: 'pragati-varta-2-0',

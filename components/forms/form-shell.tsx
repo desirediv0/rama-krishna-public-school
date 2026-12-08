@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck } from '@/components/ui/color-icons'
 import { buttonClass } from '@/components/ui/button'
 import { site } from '@/lib/site'
 

@@ -1,4 +1,4 @@
-import { BookOpen, Library, MonitorPlay, School } from 'lucide-react'
+import { BookOpen, Library, MonitorPlay, School } from '@/components/ui/color-icons'
 import { FeatureList, ImageGallery, ImageTextSection, QuoteBand } from '@/components/sections/blocks'
 import { InfoPage } from '@/components/sections/info-page'
 import { ButtonLink } from '@/components/ui/button'

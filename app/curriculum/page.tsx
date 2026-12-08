@@ -1,28 +1,27 @@
 import { Check } from 'lucide-react'
-import { CtaBand } from '@/components/ui/cta-band'
+import { InfoPage } from '@/components/sections/info-page'
 import { DocumentList } from '@/components/ui/document-list'
-import { PageHero } from '@/components/ui/page-hero'
 import { Section, SectionHeading } from '@/components/ui/section'
 import { campusImages, curriculum } from '@/lib/content'
-import { academicDocuments } from '@/lib/documents'
+import { academicDocuments, circulars } from '@/lib/documents'
 import { pageMeta } from '@/lib/metadata'
 
 export const metadata = pageMeta(
-  'Curriculum Details',
-  'CBSE-pattern curriculum for all-round development.',
+  'Curriculum & Circulars',
+  'CBSE-pattern curriculum, school circulars and academic documents.',
   '/curriculum',
 )
 
 export default function Page() {
   return (
-    <>
-      <PageHero
-        title="Curriculum Details"
-        text="A curriculum for the all-round development of our students."
-        crumbs={[{ label: 'Curriculum' }]}
-        image={campusImages['chemistry-lab'].src}
-        variant="split"
-      />
+    <InfoPage
+      section="parents"
+      path="/curriculum"
+      title="Curriculum & Circulars"
+      text="What we teach, and official communication from the school."
+      image={campusImages['chemistry-lab'].src}
+      variant="split"
+    >
       <Section containerClassName="max-w-5xl">
         <p className="text-lg leading-9 text-ink/80">{curriculum.intro}</p>
         <ol className="mt-12 grid gap-4 md:grid-cols-3">
@@ -51,10 +50,11 @@ export default function Page() {
         </ul>
       </Section>
       <Section className="bg-surface" containerClassName="max-w-5xl">
-        <SectionHeading eyebrow="Downloads" title="Academic documents" />
+        <SectionHeading eyebrow="Downloads" title="Circulars & Notices" />
+        <DocumentList documents={circulars} />
+        <h2 className="mt-12 mb-6 text-3xl text-navy">Academic documents</h2>
         <DocumentList documents={academicDocuments} />
       </Section>
-      <CtaBand />
-    </>
+    </InfoPage>
   )
 }

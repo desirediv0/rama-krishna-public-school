@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone } from '@/components/ui/color-icons'
 import { ContactForm } from '@/components/forms/contact-forms'
 import { PageHero } from '@/components/ui/page-hero'
 import { Section, SectionHeading } from '@/components/ui/section'

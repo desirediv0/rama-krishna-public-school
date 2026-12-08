@@ -11,13 +11,15 @@ export const site = {
   social: {
     facebook: 'https://www.facebook.com/RAMAKIDSZONE',
     instagram: 'https://www.instagram.com/ramakrishnapublicschool',
+    // The school tour video. Replace with the school's YouTube channel link.
+    youtube: 'https://www.youtube.com/watch?v=xAG86dgbxN4',
   },
   mapQuery: 'Rama Krishna Public School, Tulip Road, Sector 69, Gurugram',
 } as const
 
 export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, '')}`
 
-export type NavLink = { label: string; href: string }
+export type NavLink = { label: string; href: string; note?: string }
 export type NavItem = { label: string; href?: string; children?: NavLink[] }
 
 export const campusLinks: NavLink[] = [
@@ -40,10 +42,10 @@ export const admissionLinks: NavLink[] = [
 ]
 
 // Set to true to show the Activities pages. While false their links work but the pages say "Coming Soon".
-export const activitiesReady: boolean = false
+export const activitiesReady: boolean = true
 
 // Same switch for the Facilities page.
-export const facilitiesReady: boolean = false
+export const facilitiesReady: boolean = true
 
 export const activityLinks: NavLink[] = [
   { label: 'Vocational Club', href: '/activities/vocational-club' },
@@ -53,8 +55,35 @@ export const activityLinks: NavLink[] = [
   { label: 'Events', href: '/activities/events' },
 ]
 
+export const facilityLinks: NavLink[] = [
+  { label: 'Smart Classrooms', href: '/facilities/smart-classrooms' },
+  { label: 'Library', href: '/facilities/library' },
+  { label: 'Chemistry Lab', href: '/facilities/chemistry-lab' },
+  { label: 'Physics Lab', href: '/facilities/physics-lab' },
+  { label: 'Biology Lab', href: '/facilities/biology-lab' },
+  { label: 'Composite Lab', href: '/facilities/composite-lab' },
+  { label: 'Mathematics Lab', href: '/facilities/mathematics-lab' },
+  { label: 'Activity Room', href: '/facilities/activity-room' },
+  { label: 'Dance Room', href: '/facilities/dance-room' },
+  { label: 'Music Room', href: '/facilities/music-room' },
+  { label: 'Sports and Games', href: '/facilities/sports' },
+  { label: 'Elevator', href: '/facilities/elevator' },
+  { label: 'AC Rooms', href: '/facilities/ac-rooms' },
+  { label: 'AC Buses', href: '/facilities/ac-buses' },
+  { label: 'Medical Room', href: '/facilities/medical-room' },
+  { label: 'CCTV in Rooms & Buses', href: '/facilities/cctv' },
+  { label: 'GPS', href: '/facilities/gps' },
+]
+
+export const galleryLinks: NavLink[] = [
+  { label: 'Kilkari Block', note: 'Montessori / Pre-Primary', href: '/gallery?block=kilkari#albums' },
+  { label: 'Srijan Block', note: 'Classes I–V', href: '/gallery?block=srijan#albums' },
+  { label: 'Pragati Block', note: 'Classes VI–VIII', href: '/gallery?block=pragati#albums' },
+  { label: 'Lakshya Block', note: 'Classes IX–XII', href: '/gallery?block=lakshya#albums' },
+]
+
 export const parentLinks: NavLink[] = [
-  { label: 'Circulars & Notices', href: '/circulars-notices' },
+  { label: 'Curriculum & Circulars', href: '/curriculum' },
   { label: 'PTMs', href: '/ptms' },
   { label: 'School Timings', href: '/school-timings' },
   { label: 'Holiday Calendar', href: '/holiday-calendar' },
@@ -63,7 +92,6 @@ export const parentLinks: NavLink[] = [
 ]
 
 export const moreLinks: NavLink[] = [
-  { label: 'Curriculum', href: '/curriculum' },
   { label: 'Co-Curricular', href: '/co-curricular' },
   { label: 'Achievements', href: '/achievements' },
   { label: 'Public Disclosure', href: '/public-disclosure' },
@@ -75,9 +103,9 @@ export const navigation: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Campus', children: campusLinks },
   { label: 'Admission', children: admissionLinks },
-  { label: 'Facilities', href: '/facilities' },
+  { label: 'Facilities', href: '/facilities', children: facilityLinks },
   { label: 'Activities', children: activityLinks },
-  { label: 'Gallery', href: '/gallery' },
+  { label: 'Gallery', href: '/gallery', children: galleryLinks },
   { label: 'News & Events', href: '/news-events' },
   { label: 'Parent Zone', children: parentLinks },
 ]

@@ -1,4 +1,4 @@
-import { Bus, Cctv, MapPinned, UserRound } from 'lucide-react'
+import { Bus, Cctv, MapPinned, UserRound } from '@/components/ui/color-icons'
 import { FeatureList, ImageTextSection } from '@/components/sections/blocks'
 import { InfoPage } from '@/components/sections/info-page'
 import { Notice, Section } from '@/components/ui/section'

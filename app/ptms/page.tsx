@@ -1,4 +1,4 @@
-import { CalendarDays, Clock, Shirt } from 'lucide-react'
+import { CalendarDays, Clock, Shirt } from '@/components/ui/color-icons'
 import { ImageGallery, ImageTextSection } from '@/components/sections/blocks'
 import { InfoPage } from '@/components/sections/info-page'
 import { TextLink } from '@/components/ui/button'

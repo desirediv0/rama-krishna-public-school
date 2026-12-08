@@ -3,16 +3,18 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useRef, useState } from 'react'
-import { ChevronDown, Mail, Menu, Phone } from 'lucide-react'
-import { buttonClass } from '@/components/ui/button'
+import { ArrowRight, ChevronDown, Menu } from 'lucide-react'
+import { Mail, Phone } from '@/components/ui/color-icons'
 import { Container } from '@/components/ui/section'
 import { navigation, site, telHref, type NavItem } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { Logo } from './logo'
 import { MobileMenu } from './mobile-menu'
+import { SocialIcons } from './social-icons'
 
 const isActive = (item: NavItem, pathname: string) => {
-  if (item.children) return item.children.some((child) => pathname === child.href)
+  if (item.children)
+    return (!!item.href && pathname.startsWith(item.href)) || item.children.some((child) => pathname === child.href)
   return item.href === '/' ? pathname === '/' : pathname.startsWith(item.href!)
 }
 
@@ -70,12 +72,19 @@ function DesktopNav() {
             </button>
             <ul
               className={cn(
-                'absolute top-full left-0 w-64 bg-white pb-2 shadow-xl transition-all duration-200',
+                'absolute top-full left-0 bg-white pb-2 shadow-xl transition-all duration-200',
+                item.children.length > 10 ? 'grid w-[32rem] grid-cols-2' : 'w-64',
                 expanded ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0',
               )}
             >
-              <li aria-hidden className="mb-2 bg-peacock px-5 py-3 font-serif text-base text-white">
-                {item.label}
+              <li className="col-span-2 mb-2 bg-peacock font-serif text-base text-white">
+                {item.href ? (
+                  <Link href={item.href} onClick={() => setOpen(null)} className="block px-5 py-3 hover:underline">
+                    All {item.label}
+                  </Link>
+                ) : (
+                  <span className="block px-5 py-3">{item.label}</span>
+                )}
               </li>
               {item.children.map((child) => (
                 <li key={child.href}>
@@ -89,6 +98,7 @@ function DesktopNav() {
                     )}
                   >
                     {child.label}
+                    {child.note && <span className="block text-xs font-normal">{child.note}</span>}
                   </Link>
                 </li>
               ))}
@@ -101,7 +111,6 @@ function DesktopNav() {
 }
 
 const topLinks = [
-  { label: 'Curriculum', href: '/curriculum' },
   { label: 'Public Disclosure', href: '/public-disclosure' },
   { label: 'Contact Us', href: '/contact' },
 ]
@@ -128,15 +137,18 @@ export function Header() {
               <Mail aria-hidden className="size-3.5" /> {site.email}
             </a>
           </div>
-          <ul className="hidden gap-5 md:flex">
-            {topLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="text-white/85 hover:text-white hover:underline">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="flex items-center gap-5">
+            <ul className="hidden gap-5 md:flex">
+              {topLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-white/85 hover:text-white hover:underline">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <SocialIcons small className="gap-1 py-1" />
+          </div>
         </Container>
       </div>
       <header className="sticky top-0 z-40 border-b border-line bg-white print:hidden">
@@ -145,14 +157,11 @@ export function Header() {
           <DesktopNav />
           <div className="flex items-center gap-2">
             <Link
-              href="/admission-enquiry"
-              className={buttonClass(
-                'primary',
-                'hidden min-h-11 flex-col gap-0 px-3.5 leading-tight sm:flex xl:hidden 2xl:flex',
-              )}
+              href="/contact"
+              className="hidden min-h-11 items-center gap-2 bg-amber-300 px-3 text-xs font-extrabold tracking-wide whitespace-nowrap text-navy uppercase shadow-lg transition hover:-translate-y-0.5 hover:bg-amber-400 sm:flex sm:min-h-13 sm:px-6 sm:text-sm xl:px-3 2xl:px-5"
             >
-              <span className="text-xs whitespace-nowrap">Admission Open</span>
-              <span className="text-[10px] font-semibold whitespace-nowrap opacity-80">{site.session} · Enquire</span>
+              Enquire Now
+              <ArrowRight aria-hidden className="hidden size-4 sm:block xl:hidden 2xl:block" />
             </Link>
             <button
               type="button"
@@ -165,6 +174,12 @@ export function Header() {
             </button>
           </div>
         </Container>
+        <Link
+          href="/contact"
+          className="block bg-amber-300 py-2.5 text-center text-sm font-extrabold tracking-wide text-navy uppercase sm:hidden"
+        >
+          Enquire Now
+        </Link>
       </header>
       <MobileMenu open={menuOpen} onClose={closeMenu} />
     </>

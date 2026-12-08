@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Phone } from 'lucide-react'
+import { Phone } from '@/components/ui/color-icons'
 import { site, telHref } from '@/lib/site'
 import { ButtonLink, buttonClass } from './button'
 import { Container } from './section'

@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { AlbumExplorer } from '@/components/gallery/album-explorer'
 import { CtaBand } from '@/components/ui/cta-band'
 import { PageHero } from '@/components/ui/page-hero'
@@ -28,7 +29,10 @@ export default function Page() {
         crumbs={[{ label: 'Gallery' }]}
       />
       <Section>
-        <AlbumExplorer albums={cards} blocks={blocks} />
+        <div id="albums" className="scroll-mt-40" />
+        <Suspense>
+          <AlbumExplorer albums={cards} blocks={blocks} />
+        </Suspense>
       </Section>
       <CtaBand />
     </>

@@ -4,10 +4,11 @@ import { DocumentList } from '@/components/ui/document-list'
 import { PageHero, type HeroProps } from '@/components/ui/page-hero'
 import { Container, Section, SectionHeading } from '@/components/ui/section'
 import { pageDocuments } from '@/lib/documents'
-import { activityLinks, admissionLinks, campusLinks, parentLinks } from '@/lib/site'
+import { activityLinks, admissionLinks, campusLinks, facilityLinks, parentLinks } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const sections = {
+  facilities: { title: 'Facilities', links: facilityLinks },
   campus: { title: 'Campus', links: campusLinks },
   admission: { title: 'Admission', links: admissionLinks },
   activities: { title: 'Activities', links: activityLinks },
@@ -54,7 +55,14 @@ export function InfoPage({
   const documents = pageDocuments[path]
   return (
     <>
-      <PageHero {...hero} label={title} crumbs={[{ label: title, href: links[0].href }, { label: hero.title }]} />
+      <PageHero
+        {...hero}
+        label={title}
+        crumbs={[
+          { label: title, href: section === 'facilities' ? '/facilities' : links[0].href },
+          { label: hero.title },
+        ]}
+      />
       <SubNav section={section} path={path} />
       {children}
       {documents && (

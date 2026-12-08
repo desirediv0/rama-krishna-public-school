@@ -1,4 +1,4 @@
-import { UserRound } from 'lucide-react'
+import { UserRound } from '@/components/ui/color-icons'
 import { AnimatedImage, ImageTextSection, QuoteBand } from '@/components/sections/blocks'
 import { InfoPage } from '@/components/sections/info-page'
 import { TextLink } from '@/components/ui/button'

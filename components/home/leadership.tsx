@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { UserRound } from 'lucide-react'
+import { UserRound } from '@/components/ui/color-icons'
 import { TextLink } from '@/components/ui/button'
 import { Container, SectionHeading } from '@/components/ui/section'
 import { director, founders, principal } from '@/lib/content'

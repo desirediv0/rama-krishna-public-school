@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Clock, Mail, Phone } from 'lucide-react'
+import { Clock, Mail, Phone } from '@/components/ui/color-icons'
 import { EnquiryForm } from '@/components/forms/enquiry-form'
 import { InfoPage } from '@/components/sections/info-page'
 import { Section } from '@/components/ui/section'

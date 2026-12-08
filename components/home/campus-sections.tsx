@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { AirVent, Atom, BriefcaseMedical, Bus, Cctv, Laptop, Library } from 'lucide-react'
-import { MonitorPlay, Music, Shapes, Sigma, Trophy } from 'lucide-react'
+import { AirVent, Atom, BriefcaseMedical, Bus, Cctv, Laptop, Library } from '@/components/ui/color-icons'
+import { MonitorPlay, Music, Shapes, Sigma, Trophy } from '@/components/ui/color-icons'
 import { ButtonLink, TextLink } from '@/components/ui/button'
 import { Container, Eyebrow, SectionHeading } from '@/components/ui/section'
 import { campusImages, specialEducator, staffStrength } from '@/lib/content'
@@ -106,7 +106,7 @@ export function FacilitiesBento() {
           {bento.map(({ id, title, text, icon: Icon, image, span }) => (
             <li key={id} data-reveal className={span}>
               <Link
-                href={`/facilities#${id}`}
+                href={`/facilities/${id}`}
                 className={cn(
                   'group relative flex h-full flex-col justify-end overflow-hidden p-4 text-white',
                   image ? 'bg-navy-dark' : 'bg-navy transition-colors hover:bg-peacock',

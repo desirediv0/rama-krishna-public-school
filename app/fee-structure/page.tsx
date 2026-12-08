@@ -1,4 +1,4 @@
-import { Ban, Phone, Wallet } from 'lucide-react'
+import { Ban, Phone, Wallet } from '@/components/ui/color-icons'
 import { FeeEnquiry } from '@/components/forms/fee-enquiry'
 import { FeatureList, ImageTextSection } from '@/components/sections/blocks'
 import { InfoPage } from '@/components/sections/info-page'

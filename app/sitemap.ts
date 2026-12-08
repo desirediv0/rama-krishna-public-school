@@ -7,6 +7,7 @@ import {
   admissionLinks,
   campusLinks,
   facilitiesReady,
+  facilityLinks,
   moreLinks,
   parentLinks,
   site,
@@ -16,7 +17,7 @@ export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    ...(facilitiesReady ? ['/facilities'] : []),
+    ...(facilitiesReady ? ['/facilities', ...facilityLinks.map((link) => link.href)] : []),
     '/gallery',
     '/news-events',
     ...[...campusLinks, ...admissionLinks, ...(activitiesReady ? activityLinks : []), ...parentLinks, ...moreLinks].map(

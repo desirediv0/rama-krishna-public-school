@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from '@/components/ui/color-icons'
 import { Container } from '@/components/ui/section'
 import { activityLinks, admissionLinks, campusLinks, parentLinks, site, telHref, type NavLink } from '@/lib/site'
 import { Logo } from './logo'
@@ -10,7 +10,7 @@ const quickLinks: NavLink[] = [
   { label: 'Activities', href: activityLinks[0].href },
   { label: 'Gallery', href: '/gallery' },
   { label: 'News & Events', href: '/news-events' },
-  { label: 'Curriculum', href: '/curriculum' },
+  { label: 'Curriculum & Circulars', href: '/curriculum' },
   { label: 'Co-Curricular', href: '/co-curricular' },
   { label: 'Achievements', href: '/achievements' },
   { label: 'Contact Us', href: '/contact' },

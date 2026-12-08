@@ -2,8 +2,9 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
-import { Images } from 'lucide-react'
+import { Images } from '@/components/ui/color-icons'
 import { buttonClass } from '@/components/ui/button'
 import { Notice } from '@/components/ui/section'
 import { cn } from '@/lib/utils'
@@ -30,14 +31,15 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 export function AlbumExplorer({ albums, blocks }: { albums: AlbumCard[]; blocks: readonly Block[] }) {
-  const [block, setBlock] = useState<string | null>(null)
+  // The selected block lives in the address (?block=kilkari) so the header dropdown can open it.
+  const block = useSearchParams().get('block')
   const [year, setYear] = useState<number | null>(null)
   const [limit, setLimit] = useState(PAGE)
   const years = [...new Set(albums.map((album) => album.year))].sort((a, b) => b - a)
   const filtered = albums.filter((album) => (!block || album.blocks.includes(block)) && (!year || album.year === year))
 
   const select = (nextBlock: string | null, nextYear: number | null) => {
-    setBlock(nextBlock)
+    window.history.replaceState(null, '', nextBlock ? `/gallery?block=${nextBlock}` : '/gallery')
     setYear(nextYear)
     setLimit(PAGE)
   }

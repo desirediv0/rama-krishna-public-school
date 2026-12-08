@@ -77,7 +77,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                       )}
                     >
                       <ul className="overflow-hidden">
-                        {item.children.map((child) => (
+                        {(item.href
+                          ? [{ label: `All ${item.label}`, href: item.href }, ...item.children]
+                          : item.children
+                        ).map((child) => (
                           <li key={child.href}>
                             <Link
                               href={child.href}
@@ -88,6 +91,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                               )}
                             >
                               {child.label}
+                              {child.note && <span className="block text-xs font-normal">{child.note}</span>}
                             </Link>
                           </li>
                         ))}

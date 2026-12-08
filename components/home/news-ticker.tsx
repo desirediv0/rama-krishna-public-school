@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Bell } from 'lucide-react'
+import { Bell } from '@/components/ui/color-icons'
 import type { NewsItem } from '@/lib/news'
 import { cn, formatDate } from '@/lib/utils'
 

@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Download, Eye, FileText, X } from 'lucide-react'
+import { Download, Eye, X } from 'lucide-react'
+import { FileText } from '@/components/ui/color-icons'
 import type { SchoolDocument } from '@/lib/documents'
 import { cn, formatDate } from '@/lib/utils'
 

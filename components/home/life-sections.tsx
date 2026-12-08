@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Bus, CalendarDays, Clock, FileText, Mail, MapPin, Phone, Shirt, Users } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { Bus, CalendarDays, Clock, FileText, Mail, MapPin, Phone, Shirt, Users } from '@/components/ui/color-icons'
 import { NewsTicker } from '@/components/home/news-ticker'
 import { ButtonLink } from '@/components/ui/button'
 import { Container, Eyebrow, SectionHeading } from '@/components/ui/section'
@@ -35,7 +36,7 @@ export function SchoolLife() {
           className="mb-6 md:mb-8"
           eyebrow="School life & events"
           title="Festivals, stage, sport and discovery"
-          action={<ButtonLink href="/news-events">All events</ButtonLink>}
+          action={<ButtonLink href="/activities/events">All events</ButtonLink>}
         />
       </Container>
       <div className="space-y-3">

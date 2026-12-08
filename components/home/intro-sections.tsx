@@ -1,6 +1,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { BookOpen, Flag, HeartHandshake, Library, Megaphone, MonitorPlay, School, Trophy, Users } from 'lucide-react'
+import {
+  BookOpen,
+  Flag,
+  HeartHandshake,
+  Library,
+  Megaphone,
+  MonitorPlay,
+  School,
+  Trophy,
+  Users,
+} from '@/components/ui/color-icons'
 import { ButtonLink, TextLink } from '@/components/ui/button'
 import { Container, Eyebrow } from '@/components/ui/section'
 import { aboutCampus, campusImages, clubs, curriculum, houses, principal, specialEducator, vision } from '@/lib/content'
