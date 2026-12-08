@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:is(.dark *));
+
 @theme {
   --color-peacock: #005f73;
   --color-navy: #2e3966;
@@ -78,4 +80,56 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Tokens used by the shadcn/ui components of the admin panel. */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #252b3a;
+  --color-card: #ffffff;
+  --color-card-foreground: #252b3a;
+  --color-primary: #2e3966;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1f3f8;
+  --color-secondary-foreground: #2e3966;
+  --color-muted-foreground: #667085;
+  --color-accent: #eef1f8;
+  --color-accent-foreground: #2e3966;
+  --color-destructive: #dc2626;
+  --color-border: #e3e6ee;
+  --color-input: #d5d9e4;
+  --color-ring: #2e3966;
+}
+
+/* The public site uses "muted" as a text colour; shadcn expects a light background. */
+.admin {
+  --color-muted: #f1f3f8;
+}
+
+@layer base {
+  .admin * {
+    border-color: var(--color-border);
+  }
+}
+
+:root {
+  --sidebar: #2e3966;
+  --sidebar-foreground: #e6e9f5;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #2e3966;
+  --sidebar-accent: #465287;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #465287;
+  --sidebar-ring: #fcd34d;
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }

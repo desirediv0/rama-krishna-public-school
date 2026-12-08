@@ -60,3 +60,33 @@ export function SocialIcons({ className, small }: { className?: string; small?: 
     </ul>
   )
 }
+
+/** Social tabs fixed to the left edge of every public page. */
+export function FloatingSocial() {
+  return (
+    <ul
+      aria-label="Follow us"
+      className="fixed top-1/2 left-0 z-30 hidden -translate-y-1/2 shadow-xl md:block print:hidden"
+    >
+      {icons.map((icon) => (
+        <li key={icon.label}>
+          <a
+            href={icon.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={icon.label}
+            title={icon.label}
+            className={cn(
+              'grid h-10 w-9 place-items-center rounded-r-lg text-white transition-[width,filter] hover:w-12 hover:brightness-110 sm:h-14 sm:w-12 sm:hover:w-16',
+              icon.color,
+            )}
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 sm:size-6" aria-hidden>
+              {icon.shape}
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

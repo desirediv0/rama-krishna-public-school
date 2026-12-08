@@ -3,25 +3,18 @@
 import { useState } from 'react'
 import { CircleCheck } from '@/components/ui/color-icons'
 import { buttonClass } from '@/components/ui/button'
+import type { FormId } from '@/lib/forms'
 import { site } from '@/lib/site'
-
-/** Label and value of every filled field, one per line. */
-function toText(form: HTMLFormElement) {
-  return Array.from(form.elements)
-    .flatMap((element) => {
-      const field = element as HTMLInputElement
-      const label = field.labels?.[0]?.textContent?.replace('*', '').trim()
-      return label && field.value ? [`${label}: ${field.value}`] : []
-    })
-    .join('\n')
-}
+import { readFields, saveSubmission } from '@/lib/submissions'
 
 /** The site is static: submitting opens the visitor's email app with the details filled in. */
 export function FormShell({
+  form,
   subject,
   submitLabel,
   children,
 }: {
+  form: FormId
   subject: string
   submitLabel: string
   children: React.ReactNode
@@ -30,7 +23,9 @@ export function FormShell({
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const body = toText(event.currentTarget)
+    const fields = readFields(event.currentTarget)
+    saveSubmission(form, fields)
+    const body = fields.map(({ label, value }) => `${label}: ${value}`).join('\n')
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setStatus('opened')
   }

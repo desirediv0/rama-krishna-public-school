@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Manrope, Playfair_Display } from 'next/font/google'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
+import { FloatingSocial } from '@/components/layout/social-icons'
+import { SiteChrome } from '@/components/layout/site-chrome'
 import { MotionProvider } from '@/components/motion/provider'
 import { site } from '@/lib/site'
 import './globals.css'
@@ -39,9 +41,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <MotionProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <SiteChrome
+            header={<Header />}
+            footer={
+              <>
+                <Footer />
+                <FloatingSocial />
+              </>
+            }
+          >
+            {children}
+          </SiteChrome>
         </MotionProvider>
       </body>
     </html>

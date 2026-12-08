@@ -3,7 +3,7 @@ import { FormShell } from './form-shell'
 
 export function ContactForm() {
   return (
-    <FormShell subject="Website message" submitLabel="Send message">
+    <FormShell form="contact" subject="Website message" submitLabel="Send message">
       <div className="grid gap-5 sm:grid-cols-2">
         <Input label="Name" name="name" autoComplete="name" required />
         <Phone label="Phone" name="mobile" required />
@@ -16,7 +16,7 @@ export function ContactForm() {
 
 export function ReferralForm() {
   return (
-    <FormShell subject="School referral" submitLabel="Send referral">
+    <FormShell form="referral" subject="School referral" submitLabel="Send referral">
       <div className="grid gap-5 sm:grid-cols-2">
         <Input label="Your Name" name="name" autoComplete="name" required />
         <Phone label="Your Number" name="mobile" required />

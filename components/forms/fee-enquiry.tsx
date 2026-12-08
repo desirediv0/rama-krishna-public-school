@@ -39,7 +39,7 @@ export function FeeEnquiry() {
             <X aria-hidden />
           </button>
         </div>
-        <FormShell subject="Fee structure enquiry" submitLabel="Submit">
+        <FormShell form="fee-enquiry" subject="Fee structure enquiry" submitLabel="Submit">
           <div className="grid gap-4">
             <Input label="Name" name="name" autoComplete="name" required />
             <Select label="Class" name="class" options={classOptions} required />

@@ -2,6 +2,7 @@
 
 import { buttonClass } from '@/components/ui/button'
 import { classOptions } from '@/lib/site'
+import { readFields, saveSubmission } from '@/lib/submissions'
 import { Input, Phone, Select, Textarea } from './fields'
 
 const enclosures = ['Birth Certificate', 'Aadhaar Card (parent and child)', 'Passport Photograph']
@@ -26,6 +27,7 @@ export function AdmissionForm() {
     <form
       onSubmit={(event) => {
         event.preventDefault()
+        saveSubmission('admission-form', readFields(event.currentTarget))
         window.print()
       }}
       className="bg-surface p-5 sm:p-8 print:bg-white print:p-0"
