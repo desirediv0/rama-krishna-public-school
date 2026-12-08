@@ -16,7 +16,7 @@ export function Topbar() {
       <Separator orientation="vertical" className="h-5!" />
       <p className="truncate text-sm font-bold text-navy">{current?.label}</p>
       <Badge variant="outline" className="ml-auto border-amber-300 bg-amber-50 text-amber-800">
-        Preview — no database
+        Preview<span className="hidden sm:inline"> — no database</span>
       </Badge>
     </header>
   )

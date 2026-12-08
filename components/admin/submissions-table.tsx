@@ -61,18 +61,21 @@ export function SubmissionsTable() {
       </PageHeader>
 
       <div className="flex flex-wrap items-center gap-2">
-        {[{ id: null, name: 'All' }, ...forms].map((item) => (
-          <Button
-            key={item.name}
-            size="sm"
-            variant={form === item.id ? 'default' : 'outline'}
-            aria-pressed={form === item.id}
-            onClick={() => setForm(item.id)}
-          >
-            {item.name}
-            <span className="opacity-60">{all.filter((s) => !item.id || s.form === item.id).length}</span>
-          </Button>
-        ))}
+        <div className="-mx-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 pb-1 sm:contents">
+          {[{ id: null, name: 'All' }, ...forms].map((item) => (
+            <Button
+              key={item.name}
+              className="shrink-0"
+              size="sm"
+              variant={form === item.id ? 'default' : 'outline'}
+              aria-pressed={form === item.id}
+              onClick={() => setForm(item.id)}
+            >
+              {item.name}
+              <span className="opacity-60">{all.filter((s) => !item.id || s.form === item.id).length}</span>
+            </Button>
+          ))}
+        </div>
         <div className="relative w-full sm:ml-auto sm:w-64">
           <Search aria-hidden className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Label htmlFor="search" className="sr-only">
@@ -89,36 +92,54 @@ export function SubmissionsTable() {
       </div>
 
       <Card className="gap-0 overflow-hidden py-0">
-        <Table>
-          <TableHeader className="bg-secondary">
-            <TableRow>
-              {['Name', 'Phone', 'Form', 'Page', 'Received', 'Status', ''].map((head) => (
-                <TableHead key={head} className="px-4">
-                  {head}
-                </TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((item) => (
-              <TableRow key={item.id} className={cn(!item.read && 'font-semibold')}>
-                <TableCell className="px-4">{personOf(item)}</TableCell>
-                <TableCell className="px-4">{phoneOf(item)}</TableCell>
-                <TableCell className="px-4">{getForm(item.form).name}</TableCell>
-                <TableCell className="px-4 text-muted-foreground">{getForm(item.form).page}</TableCell>
-                <TableCell className="px-4">{when(item.createdAt)}</TableCell>
-                <TableCell className="px-4">
+        <ul className="divide-y lg:hidden">
+          {rows.map((item) => (
+            <li key={item.id}>
+              <button type="button" onClick={() => view(item.id)} className="w-full space-y-1.5 p-4 text-left">
+                <span className="flex items-start justify-between gap-3">
+                  <span className="min-w-0 font-bold break-words text-navy">{personOf(item)}</span>
                   <Badge variant={item.read ? 'secondary' : 'default'}>{item.read ? 'Seen' : 'New'}</Badge>
-                </TableCell>
-                <TableCell className="px-4 text-right">
-                  <Button variant="outline" size="sm" onClick={() => view(item.id)}>
-                    <Eye aria-hidden /> View
-                  </Button>
-                </TableCell>
+                </span>
+                <span className="block text-sm">{phoneOf(item)}</span>
+                <span className="block text-xs text-muted-foreground">
+                  {getForm(item.form).name} · {when(item.createdAt)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden lg:block">
+          <Table>
+            <TableHeader className="bg-secondary">
+              <TableRow>
+                {['Name', 'Phone', 'Form', 'Page', 'Received', 'Status', ''].map((head) => (
+                  <TableHead key={head} className="px-4">
+                    {head}
+                  </TableHead>
+                ))}
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {rows.map((item) => (
+                <TableRow key={item.id} className={cn(!item.read && 'font-semibold')}>
+                  <TableCell className="px-4">{personOf(item)}</TableCell>
+                  <TableCell className="px-4">{phoneOf(item)}</TableCell>
+                  <TableCell className="px-4">{getForm(item.form).name}</TableCell>
+                  <TableCell className="px-4 text-muted-foreground">{getForm(item.form).page}</TableCell>
+                  <TableCell className="px-4">{when(item.createdAt)}</TableCell>
+                  <TableCell className="px-4">
+                    <Badge variant={item.read ? 'secondary' : 'default'}>{item.read ? 'Seen' : 'New'}</Badge>
+                  </TableCell>
+                  <TableCell className="px-4 text-right">
+                    <Button variant="outline" size="sm" onClick={() => view(item.id)}>
+                      <Eye aria-hidden /> View
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
         {!rows.length && (
           <div className="px-4 py-14 text-center">
             <Inbox aria-hidden className="mx-auto size-10 text-muted-foreground" />

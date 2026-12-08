@@ -63,37 +63,61 @@ export function DataPage({
       </div>
 
       <Card className="gap-0 overflow-hidden py-0">
-        <Table>
-          <TableHeader className="bg-secondary">
-            <TableRow>
-              {columns.map((column) => (
-                <TableHead key={column} className="px-4">
-                  {column}
-                </TableHead>
-              ))}
-              <TableHead className="px-4 text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {shown.map((row) => (
-              <TableRow key={row.id}>
-                {row.cells.map((cell, index) => (
-                  <TableCell key={columns[index]} className="px-4 whitespace-normal">
-                    {cell}
-                  </TableCell>
+        <ul className="divide-y md:hidden">
+          {shown.map((row) => (
+            <li key={row.id} className="flex items-center gap-2 py-3 pr-2 pl-4">
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold break-words text-navy">{row.cells[0]}</p>
+                <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+                  {row.cells.slice(1).map((cell, index) => (
+                    <span key={columns[index + 1]}>
+                      {columns[index + 1]}: {cell}
+                    </span>
+                  ))}
+                </p>
+              </div>
+              <Button variant="ghost" size="icon" aria-label={`Edit ${row.cells[0]}`} onClick={() => open(row)}>
+                <Pencil aria-hidden />
+              </Button>
+              <Button variant="ghost" size="icon" aria-label="Delete (needs the database)" disabled>
+                <Trash2 aria-hidden />
+              </Button>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden md:block">
+          <Table>
+            <TableHeader className="bg-secondary">
+              <TableRow>
+                {columns.map((column) => (
+                  <TableHead key={column} className="px-4">
+                    {column}
+                  </TableHead>
                 ))}
-                <TableCell className="px-4 text-right whitespace-nowrap">
-                  <Button variant="ghost" size="icon" aria-label={`Edit ${row.cells[0]}`} onClick={() => open(row)}>
-                    <Pencil aria-hidden />
-                  </Button>
-                  <Button variant="ghost" size="icon" aria-label="Delete (needs the database)" disabled>
-                    <Trash2 aria-hidden />
-                  </Button>
-                </TableCell>
+                <TableHead className="px-4 text-right">Actions</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {shown.map((row) => (
+                <TableRow key={row.id}>
+                  {row.cells.map((cell, index) => (
+                    <TableCell key={columns[index]} className="px-4 whitespace-normal">
+                      {cell}
+                    </TableCell>
+                  ))}
+                  <TableCell className="px-4 text-right whitespace-nowrap">
+                    <Button variant="ghost" size="icon" aria-label={`Edit ${row.cells[0]}`} onClick={() => open(row)}>
+                      <Pencil aria-hidden />
+                    </Button>
+                    <Button variant="ghost" size="icon" aria-label="Delete (needs the database)" disabled>
+                      <Trash2 aria-hidden />
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
         <p className="border-t px-4 py-3 text-sm text-muted-foreground">
           {shown.length} of {rows.length} entries
         </p>

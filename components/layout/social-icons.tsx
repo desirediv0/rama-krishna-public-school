@@ -61,12 +61,12 @@ export function SocialIcons({ className, small }: { className?: string; small?: 
   )
 }
 
-/** Social tabs fixed to the left edge of every public page. */
+/** Social dock floating at the left edge of every public page (never in the admin panel). */
 export function FloatingSocial() {
   return (
     <ul
       aria-label="Follow us"
-      className="fixed top-1/2 left-0 z-30 hidden -translate-y-1/2 shadow-xl md:block print:hidden"
+      className="fixed top-1/2 left-3 z-30 hidden -translate-y-1/2 space-y-2 rounded-full bg-white/90 p-1.5 shadow-lg ring-1 ring-black/5 backdrop-blur md:block print:hidden"
     >
       {icons.map((icon) => (
         <li key={icon.label}>
@@ -75,15 +75,20 @@ export function FloatingSocial() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={icon.label}
-            title={icon.label}
             className={cn(
-              'grid h-10 w-9 place-items-center rounded-r-lg text-white transition-[width,filter] hover:w-12 hover:brightness-110 sm:h-14 sm:w-12 sm:hover:w-16',
+              'group relative grid size-10 place-items-center rounded-full text-white transition hover:scale-110',
               icon.color,
             )}
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 sm:size-6" aria-hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden>
               {icon.shape}
             </svg>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute left-full ml-4 -translate-x-1 rounded-md bg-navy px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white opacity-0 shadow-md transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+            >
+              {icon.label}
+            </span>
           </a>
         </li>
       ))}
