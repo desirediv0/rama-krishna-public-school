@@ -94,9 +94,9 @@ export const director: Person = {
 }
 
 export const principal: Person = {
-  name: 'Ms. Shevata Puri',
+  name: 'Ms. Shaveta Puri',
   role: 'Principal',
-  image: images.campus['principal-shevata-puri'],
+  image: images.campus['principal-shaveta-puri'],
   quote:
     'Every child is a unique spark of potential, and education is the power that transforms that spark into brilliance.',
   message: [

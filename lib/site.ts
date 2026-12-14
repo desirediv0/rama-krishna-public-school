@@ -6,7 +6,7 @@ export const site = {
   phones: ['+91 96434 40055', '+91 96544 40055'],
   email: 'rkps12021@gmail.com',
   officeHours: 'Monday to Friday, 9:00 am – 1:00 pm',
-  affiliationNo: '5040',
+  affiliationNo: '532257',
   schoolCode: '29049',
   social: {
     facebook: 'https://www.facebook.com/RAMAKIDSZONE',

@@ -1,15 +1,22 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import {
+  AirVent,
   BookOpen,
+  Cctv,
   Flag,
+  GpsFix,
   HeartHandshake,
   Library,
   Megaphone,
   MonitorPlay,
   School,
+  ShieldStar,
+  SoccerBall,
+  TestTubes,
   Trophy,
   Users,
+  UsersThree,
 } from '@/components/ui/color-icons'
 import { ButtonLink, TextLink } from '@/components/ui/button'
 import { Container, Eyebrow } from '@/components/ui/section'
@@ -48,22 +55,28 @@ export function HeadlineTicker() {
 const highlights = [
   { value: '5,000+', label: 'Library books', icon: Library },
   { value: '22', label: 'Classrooms', icon: School },
-  { value: '34,000+', label: 'Sq ft playground', icon: Trophy },
+  { value: '6', label: 'Labs', icon: TestTubes },
+  { value: '34,000+', label: 'Sq ft playground', icon: SoccerBall },
   { value: '1:20', label: 'Teacher–section ratio', icon: Users },
-  { value: '4', label: 'School houses', icon: Flag },
-  { value: '7', label: 'Student clubs', icon: HeartHandshake },
+  { value: '4', label: 'School houses', icon: ShieldStar },
+  { value: '7', label: 'Student clubs', icon: UsersThree },
+  { value: 'AC', label: 'Campus', icon: AirVent },
+  { value: 'CCTV', label: 'Campus & buses', icon: Cctv },
+  { value: 'GPS', label: 'Enabled buses', icon: GpsFix },
 ]
 
 export function Highlights() {
   return (
     <section aria-label="School highlights" className="bg-navy text-white">
       <Container>
-        <dl className="grid grid-cols-3 gap-px bg-white/10 sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-5 lg:grid-cols-10">
           {highlights.map(({ value, label, icon: Icon }) => (
-            <div key={label} data-reveal className="flex flex-col items-center bg-navy px-3 py-6 text-center">
+            <div key={label} data-reveal className="flex flex-col items-center bg-navy px-3 py-6 text-center lg:px-1.5">
               <Icon aria-hidden className="mb-2 size-6 text-amber-300" />
-              <dt className="order-2 text-[11px] font-bold tracking-wider text-white/70 uppercase">{label}</dt>
-              <dd className="order-1 font-serif text-3xl">{value}</dd>
+              <dt className="order-2 text-[11px] font-bold tracking-wider text-white/70 uppercase lg:text-[10px] lg:tracking-wide">
+                {label}
+              </dt>
+              <dd className="order-1 font-serif text-3xl lg:text-xl xl:text-2xl">{value}</dd>
             </div>
           ))}
         </dl>

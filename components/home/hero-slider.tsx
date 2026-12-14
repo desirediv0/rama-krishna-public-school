@@ -111,7 +111,7 @@ export function HeroSlider({ slides, inset }: { slides: Slide[]; inset: string }
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           >
             <p className="text-[11px] font-extrabold tracking-widest text-peacock uppercase">Session {site.session}</p>
-            <p className="mt-1 font-serif text-xl leading-snug text-navy">No admission charges, no annual charges</p>
+            <p className="mt-1 font-serif text-xl leading-snug text-navy">No Admission Charges, No Annual Charges</p>
             <p className="mt-2 text-xs text-muted">Pay only composite fees.</p>
           </motion.div>
           <p className="absolute top-10 left-2 border border-white/30 bg-navy-dark/70 px-4 py-3 text-center backdrop-blur-sm">

@@ -29,7 +29,7 @@ Section headings and short introductory lines are new wording.
 
 ## Please confirm with the school
 
-1. **Principal:** the message is by Ms. Shevata Puri, but the public disclosure still names Ms. Kalpana Raghav.
+1. **Principal:** the message is by Ms. Shaveta Puri, but the public disclosure still names Ms. Kalpana Raghav.
 2. **Dance room:** it is in the new facility list, but the public disclosure says "Dance rooms: No".
 3. **Elevator, AC rooms, AC buses:** listed as requested; the old site says nothing about them. Same for CCTV inside classrooms specifically (it says the entire campus).
 4. **Classes IX–XII:** the gallery filter and curriculum mention senior classes, while enrolment is published only up to Class VIII and the admission form up to Class X.
