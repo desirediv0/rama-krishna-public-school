@@ -37,14 +37,19 @@ export function coverOf(album: Album) {
   return pool[Math.floor(pool.length / 2)]
 }
 
-/** 30 home slider photos: the old site's slider first, then one photo per recent event. */
+const coverSlide = (slug: string) => {
+  const album = getAlbum(slug)!
+  return { src: coverOf(album).src, caption: album.title }
+}
+
+/** Home slider: the school building first, then the newest photos, then a few favourites. */
 export const heroSlides = [
-  // slide 10 repeats slide 3 on the old site
-  ...images.slider.slice(0, 9).map((photo) => ({ ...photo, caption: 'Life at Rama Krishna Public School' })),
-  ...albums
-    .flatMap((album) => {
-      const cover = coverOf(album)
-      return cover && isWide(cover) ? [{ ...cover, caption: album.title }] : []
-    })
-    .slice(0, 21),
+  { src: images.campus.campus.src, caption: 'Our campus in Sector 69, Gurugram' },
+  { src: '/images/slider/sports-meet-winners-1.webp', caption: 'Annual Sports Meet winners' },
+  { src: '/images/slider/teachers-and-staff.webp', caption: 'Our teachers and staff' },
+  { src: '/images/slider/sports-meet-winners-2.webp', caption: 'Annual Sports Meet winners' },
+  { src: images.slider[7].src, caption: 'Life at Rama Krishna Public School' },
+  coverSlide('graduation-ceremony'),
+  { src: images.slider[0].src, caption: 'Students observing plants' },
+  coverSlide('trash-to-trend-rampwalk'),
 ]

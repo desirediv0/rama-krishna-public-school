@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { PosterImage } from '@/components/news/event'
 import { Megaphone } from '@/components/ui/color-icons'
 import { buttonClass } from '@/components/ui/button'
 import type { NewsItem } from '@/lib/news'
@@ -16,13 +17,17 @@ function NewsCard({ item, wide }: { item: NewsItem; wide: boolean }) {
     <Link href={item.href} className="group flex h-full flex-col border border-line bg-white">
       {item.image ? (
         <span className={cn('relative block overflow-hidden', wide ? 'aspect-2/1' : 'aspect-4/3')}>
-          <Image
-            src={item.image}
-            alt=""
-            fill
-            sizes="(min-width:1024px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
+          {item.poster ? (
+            <PosterImage src={item.image} sizes="(min-width:1024px) 50vw, 100vw" />
+          ) : (
+            <Image
+              src={item.image}
+              alt=""
+              fill
+              sizes="(min-width:1024px) 50vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          )}
         </span>
       ) : (
         <span className="grid aspect-4/3 place-items-center bg-navy">

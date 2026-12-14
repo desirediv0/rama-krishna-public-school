@@ -13,16 +13,10 @@ import {
 import { campusImages } from '@/lib/content'
 import { heroSlides } from '@/lib/gallery'
 
-// The campus building opens the slider; the other 29 photos follow.
-const slides = [
-  { src: campusImages.campus.src, caption: 'Our campus in Sector 69, Gurugram' },
-  ...heroSlides.slice(0, 29).map(({ src, caption }) => ({ src, caption })),
-]
-
 export default function HomePage() {
   return (
     <>
-      <HeroSlider slides={slides} inset={campusImages['art-craft'].src} />
+      <HeroSlider slides={heroSlides} inset={campusImages['art-craft'].src} />
       <HeadlineTicker />
       <Highlights />
       <Welcome />

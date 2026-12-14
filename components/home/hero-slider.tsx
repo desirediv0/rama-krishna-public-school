@@ -125,7 +125,7 @@ export function HeroSlider({ slides, inset }: { slides: Slide[]; inset: string }
         <div className="flex items-center justify-between gap-4 border-t border-white/25 pt-3">
           <p aria-live={paused ? 'polite' : 'off'} className="min-w-0 truncate text-xs text-white/80 sm:text-sm">
             <span className="mr-3 font-bold tabular-nums">
-              {String(index + 1).padStart(2, '0')} / {slides.length}
+              {String(index + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
             </span>
             {slide.caption}
           </p>

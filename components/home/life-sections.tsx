@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { Bus, CalendarDays, Clock, FileText, Mail, MapPin, Phone, Shirt, Users } from '@/components/ui/color-icons'
 import { NewsTicker } from '@/components/home/news-ticker'
-import { ButtonLink } from '@/components/ui/button'
+import { EventFacts, PosterImage } from '@/components/news/event'
+import { ButtonLink, TextLink } from '@/components/ui/button'
 import { Container, Eyebrow, SectionHeading } from '@/components/ui/section'
 import { campusImages } from '@/lib/content'
 import { albums, blocks, coverOf, getAlbum, photoCount } from '@/lib/gallery'
@@ -137,47 +138,73 @@ export function NewsSection() {
         <div className="grid gap-5 lg:grid-cols-[19rem_1.4fr_1fr]">
           <NewsTicker items={news.slice(0, 10)} />
           <article data-reveal className="group relative min-h-96 overflow-hidden">
-            <Image
-              src={lead.image!}
-              alt=""
-              fill
-              sizes="(min-width:1024px) 40vw, 100vw"
-              className="object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-navy-dark via-navy-dark/30 p-6 text-white">
-              <p className="text-xs font-bold text-amber-300">{formatDate(lead.date)}</p>
-              <h3 className="mt-1 text-2xl">
-                <Link href={lead.href} className="after:absolute after:inset-0">
-                  {lead.title}
-                </Link>
-              </h3>
-              <p className="mt-2 line-clamp-2 text-sm text-white/80">{lead.summary}</p>
-            </div>
+            {lead.poster ? (
+              <Link href={lead.href} aria-label={lead.title} className="absolute inset-0">
+                <PosterImage src={lead.image!} sizes="(min-width:1024px) 40vw, 100vw" />
+              </Link>
+            ) : (
+              <>
+                <Image
+                  src={lead.image!}
+                  alt=""
+                  fill
+                  sizes="(min-width:1024px) 40vw, 100vw"
+                  className="object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-navy-dark via-navy-dark/30 p-6 text-white">
+                  <p className="text-xs font-bold text-amber-300">{formatDate(lead.date)}</p>
+                  <h3 className="mt-1 text-2xl">
+                    <Link href={lead.href} className="after:absolute after:inset-0">
+                      {lead.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-white/80">{lead.summary}</p>
+                </div>
+              </>
+            )}
           </article>
-          <ul className="grid content-between gap-3">
-            {rest.slice(0, 4).map((item) => (
-              <li key={item.slug} data-reveal>
-                <Link href={item.href} className="group flex gap-4 border-b border-line pb-3">
-                  <span className="relative size-24 shrink-0 overflow-hidden">
-                    <Image
-                      src={item.image!}
-                      alt=""
-                      fill
-                      sizes="6rem"
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="text-[11px] font-bold text-peacock">{formatDate(item.date)}</span>
-                    <span className="line-clamp-2 font-serif leading-snug text-navy group-hover:underline">
-                      {item.title}
+          {rest.length === 0 ? (
+            // With no other stories, this column gives the details of the featured one.
+            <div data-reveal className="flex flex-col border border-line bg-white p-6">
+              <p className="text-xs font-bold text-peacock">
+                {lead.category} · {formatDate(lead.date)}
+              </p>
+              <h3 className="mt-2 font-serif text-2xl leading-snug text-navy">{lead.title}</h3>
+              {lead.facts ? (
+                <EventFacts facts={lead.facts} className="mt-4" />
+              ) : (
+                <p className="mt-3 text-sm text-muted">{lead.summary}</p>
+              )}
+              <TextLink href={lead.href} className="mt-6 self-start">
+                View details
+              </TextLink>
+            </div>
+          ) : (
+            <ul className="grid content-between gap-3">
+              {rest.slice(0, 4).map((item) => (
+                <li key={item.slug} data-reveal>
+                  <Link href={item.href} className="group flex gap-4 border-b border-line pb-3">
+                    <span className="relative size-24 shrink-0 overflow-hidden">
+                      <Image
+                        src={item.image!}
+                        alt=""
+                        fill
+                        sizes="6rem"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
                     </span>
-                    <span className="line-clamp-2 text-xs text-muted">{item.summary}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                    <span className="min-w-0">
+                      <span className="text-[11px] font-bold text-peacock">{formatDate(item.date)}</span>
+                      <span className="line-clamp-2 font-serif leading-snug text-navy group-hover:underline">
+                        {item.title}
+                      </span>
+                      <span className="line-clamp-2 text-xs text-muted">{item.summary}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Container>
     </section>

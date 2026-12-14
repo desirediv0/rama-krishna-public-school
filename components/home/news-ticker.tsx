@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import { Bell } from '@/components/ui/color-icons'
 import type { NewsItem } from '@/lib/news'
-import { cn, formatDate } from '@/lib/utils'
+import { cn, formatDate, repeatTo } from '@/lib/utils'
 
 /** Vertically scrolling news list. Pauses on hover or keyboard focus. */
 export function NewsTicker({ items }: { items: NewsItem[] }) {
+  const run = repeatTo(items, 8)
   return (
     <aside
       aria-label="News and events"
@@ -22,8 +23,13 @@ export function NewsTicker({ items }: { items: NewsItem[] }) {
               inert={copy === 1}
               className={cn(copy === 1 && 'motion-reduce:hidden')}
             >
-              {items.map((item) => (
-                <li key={item.slug} className="border-b border-line">
+              {run.map((item, index) => (
+                <li
+                  key={index}
+                  aria-hidden={index >= items.length || undefined}
+                  inert={index >= items.length || undefined}
+                  className={cn('border-b border-line', index >= items.length && 'motion-reduce:hidden')}
+                >
                   <Link href={item.href} className="block px-5 py-4 transition-colors hover:bg-surface">
                     <p className="text-[11px] font-bold tracking-wider text-muted uppercase">
                       {item.category} · {formatDate(item.date)}

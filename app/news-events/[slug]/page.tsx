@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { PhotoGrid } from '@/components/gallery/photo-grid'
+import { EventFacts, PosterImage } from '@/components/news/event'
 import { TextLink } from '@/components/ui/button'
 import { PageHero } from '@/components/ui/page-hero'
 import { Prose, Section } from '@/components/ui/section'
@@ -33,13 +34,31 @@ export default async function Page({ params }: Props) {
       <PageHero
         title={item.title}
         text={`${item.category} · ${formatDate(item.date)}`}
-        image={item.image}
+        // A poster would be cropped behind the title, so it is shown whole below instead.
+        image={item.poster ? undefined : item.image}
         crumbs={[{ label: 'News & Events', href: '/news-events' }, { label: item.title }]}
       />
-      <Section containerClassName="max-w-4xl">
-        <article>
-          <Prose paragraphs={item.body} />
-        </article>
+      <Section containerClassName={item.poster ? 'max-w-6xl' : 'max-w-4xl'}>
+        {item.poster ? (
+          <div className="grid items-start gap-8 md:grid-cols-[minmax(0,2fr)_3fr] lg:gap-12">
+            <div className="relative aspect-2/3 border border-line">
+              <PosterImage
+                src={item.image!}
+                alt={`Poster: ${item.title}`}
+                sizes="(min-width:768px) 40vw, 100vw"
+                priority
+              />
+            </div>
+            <article>
+              {item.facts && <EventFacts facts={item.facts} className="border-y border-line" />}
+              <Prose paragraphs={item.body} className="mt-6" />
+            </article>
+          </div>
+        ) : (
+          <article>
+            <Prose paragraphs={item.body} />
+          </article>
+        )}
         {album && (
           <div className="mt-12">
             <h2 className="mb-6 text-2xl text-navy">Event photographs</h2>

@@ -1,5 +1,5 @@
 import { admissionNotice } from './content'
-import { albums, coverOf } from './gallery'
+import { site } from './site'
 
 export type NewsItem = {
   slug: string
@@ -9,15 +9,13 @@ export type NewsItem = {
   summary: string
   body: string[]
   image?: string
+  /** The image is a poster with its own text, so it is always shown whole, never cropped. */
+  poster?: boolean
+  /** Key details of an event, shown as a list beside the poster. */
+  facts?: [label: string, value: string][]
   href: string
   gallery?: string
 }
-
-const paragraphs = (text: string) =>
-  text
-    .split(/\r?\n+/)
-    .map((line) => line.trim())
-    .filter(Boolean)
 
 const notices: NewsItem[] = [
   {
@@ -49,21 +47,30 @@ const notices: NewsItem[] = [
   },
 ]
 
-const events: NewsItem[] = albums.slice(0, 18).map((album) => {
-  // The old site repeats the Jal Shakti text on the Essay Writing album; use it only once.
-  const body = paragraphs(album.slug === 'essay-writing' ? '' : album.description)
-  return {
-    slug: album.slug,
-    title: album.title,
-    date: album.published,
+const events: NewsItem[] = [
+  {
+    slug: 'little-star-christmas-gala-2026',
+    title: 'Little Star Christmas Gala – The Baby Show 2026',
+    date: '2026-12-25',
     category: 'Event',
-    summary: body.slice(0, 2).join(' ') || `Photographs from ${album.title} (${album.photos.length} photos).`,
-    body,
-    image: coverOf(album)?.src,
-    href: body.length ? `/news-events/${album.slug}` : `/gallery/${album.slug}`,
-    gallery: album.slug,
-  }
-})
+    summary:
+      'A Christmas baby show for children aged 2 to 6 years, with gifts, surprises, games and activities. Friday 25 December, 11:00 AM to 2:00 PM, at the school.',
+    body: [
+      'Rama Krishna Public School presents the Little Star Christmas Gala – The Baby Show 2026, a Christmas Day celebration for children aged 2 to 6 years.',
+      'The little ones can look forward to gifts and surprises, along with exciting games and activities.',
+    ],
+    image: '/images/news/christmas-gala-2026.webp',
+    poster: true,
+    facts: [
+      ['Date', 'Friday, 25 December 2026'],
+      ['Time', '11:00 AM – 2:00 PM'],
+      ['Age group', '2–6 years'],
+      ['Venue', `Rama Krishna Public School, ${site.address}`],
+      ['Contact', `${site.phones[0]} · ${site.email}`],
+    ],
+    href: '/news-events/little-star-christmas-gala-2026',
+  },
+]
 
 export const news = [...notices, ...events].sort((a, b) => b.date.localeCompare(a.date))
 export const newsDetails = news.filter((item) => item.href === `/news-events/${item.slug}`)

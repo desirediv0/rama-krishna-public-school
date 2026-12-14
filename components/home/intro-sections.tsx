@@ -22,20 +22,31 @@ import { ButtonLink, TextLink } from '@/components/ui/button'
 import { Container, Eyebrow } from '@/components/ui/section'
 import { aboutCampus, campusImages, clubs, curriculum, houses, principal, specialEducator, vision } from '@/lib/content'
 import { news } from '@/lib/news'
+import { repeatTo } from '@/lib/utils'
 import { band, heading } from './styles'
 
 export function HeadlineTicker() {
+  const latest = news.slice(0, 6)
+  const run = repeatTo(latest, 12)
   return (
     <div className="flex items-stretch border-b border-line bg-surface text-sm">
       <p className="z-10 flex shrink-0 items-center gap-2 bg-peacock px-4 py-3 font-bold text-white sm:px-6">
         <Megaphone aria-hidden className="size-4" /> Latest
       </p>
       <div className="min-w-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto">
-        <div className="flex w-max animate-marquee-x hover:[animation-play-state:paused] motion-reduce:animate-none">
+        <div
+          // Keeps the scroll speed the same however many headlines there are.
+          style={{ animationDuration: `${run.length * 6}s` }}
+          className="flex w-max animate-marquee-x hover:[animation-play-state:paused] motion-reduce:animate-none"
+        >
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} inert={copy === 1} className="flex">
-              {news.slice(0, 6).map((item) => (
-                <li key={item.slug}>
+              {run.map((item, index) => (
+                <li
+                  key={index}
+                  aria-hidden={index >= latest.length || undefined}
+                  inert={index >= latest.length || undefined}
+                >
                   <Link
                     href={item.href}
                     className="block px-6 py-3 font-semibold whitespace-nowrap text-navy hover:underline"
