@@ -1,8 +1,7 @@
 import Image from 'next/image'
-import { UserRound } from '@/components/ui/color-icons'
 import { TextLink } from '@/components/ui/button'
 import { Container, SectionHeading } from '@/components/ui/section'
-import { director, founders, principal } from '@/lib/content'
+import { chairperson, director, founders, principal } from '@/lib/content'
 import { band } from './styles'
 
 const messages = [
@@ -74,13 +73,19 @@ export function LeadershipSection() {
             data-reveal
             className="flex flex-col items-center justify-center bg-white p-8 text-center shadow-xl shadow-navy/5"
           >
-            <span className="grid size-28 place-items-center rounded-full bg-surface">
-              <UserRound aria-hidden className="size-14 text-navy/30" />
-            </span>
-            <p className={`${label} mt-5 text-peacock`}>Chairperson</p>
-            <h3 className="mt-2 text-2xl text-navy">Chairperson’s Message</h3>
-            <p className="mt-2 mb-5 text-sm text-muted">The message will be published here soon.</p>
-            <TextLink href="/chairpersons-message">Chairperson’s page</TextLink>
+            <div className="relative aspect-4/5 w-36 overflow-hidden rounded-t-full border-4 border-white shadow-lg">
+              <Image
+                src={chairperson.image.src}
+                alt={`${chairperson.name}, ${chairperson.role}`}
+                fill
+                sizes="9rem"
+                className="object-cover object-top"
+              />
+            </div>
+            <p className={`${label} mt-5 text-peacock`}>{chairperson.role}</p>
+            <h3 className="mt-2 text-2xl text-navy">{chairperson.name}</h3>
+            <p className="mt-3 mb-5 font-serif text-lg leading-snug text-navy/80">“{chairperson.quote}”</p>
+            <TextLink href="/chairpersons-message">Read the full message</TextLink>
           </div>
         </div>
       </Container>

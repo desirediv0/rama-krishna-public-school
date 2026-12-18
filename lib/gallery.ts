@@ -27,7 +27,10 @@ export type BlockId = (typeof blocks)[number]['id']
 
 // The old website does not say which block an album belongs to. Add entries here
 // once the school confirms, for example: 'graduation-ceremony': ['kilkari']
-export const albumBlocks: Record<string, BlockId[]> = {}
+export const albumBlocks: Record<string, BlockId[]> = {
+  'annual-sports-meet-lakshya-block': ['lakshya'],
+  'ramgatha-kilkari-block': ['kilkari'],
+}
 
 export const isWide = (photo: Photo) => photo.width > photo.height * 1.25
 

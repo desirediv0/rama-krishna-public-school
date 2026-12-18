@@ -7,7 +7,7 @@ import { EventFacts, PosterImage } from '@/components/news/event'
 import { ButtonLink, TextLink } from '@/components/ui/button'
 import { Container, Eyebrow, SectionHeading } from '@/components/ui/section'
 import { campusImages } from '@/lib/content'
-import { albums, blocks, coverOf, getAlbum, photoCount } from '@/lib/gallery'
+import { albumBlocks, albums, blocks, coverOf, getAlbum, photoCount } from '@/lib/gallery'
 import { news } from '@/lib/news'
 import { parentLinks, site, telHref } from '@/lib/site'
 import { cn, formatDate } from '@/lib/utils'
@@ -104,7 +104,15 @@ export function GalleryBlocks() {
               data-reveal
               className="h-48 lg:h-full lg:flex-1 lg:transition-[flex-grow] lg:duration-500 lg:hover:grow-[2.2]"
             >
-              <Link href="/gallery" className="group relative block h-full overflow-hidden">
+              <Link
+                // A block with sorted albums opens filtered to them; the others open the whole gallery.
+                href={
+                  Object.values(albumBlocks).some((ids) => ids.includes(block.id))
+                    ? `/gallery?block=${block.id}#albums`
+                    : '/gallery'
+                }
+                className="group relative block h-full overflow-hidden"
+              >
                 <Image
                   src={blockImages[block.id]}
                   alt=""

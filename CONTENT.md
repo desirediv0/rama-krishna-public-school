@@ -36,7 +36,6 @@ Section headings and short introductory lines are new wording.
 
 ## Missing, needs client input
 
-- Chairperson's name, photo and message
 - Individual faculty profiles
 - Founders' biographies
 - Class-wise composite fee

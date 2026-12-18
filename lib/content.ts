@@ -80,6 +80,22 @@ export type Person = {
   message: string[]
 }
 
+export const chairperson: Person = {
+  name: 'Ms. Reena Yadav',
+  role: 'Chairperson',
+  image: images.campus['chairperson-reena-yadav'],
+  quote: 'Every great achievement begins with a thought, a question, or the courage to take the first step.',
+  message: [
+    'Education is one of the most meaningful investments we can make in the future of our children and our society. At Rama Krishna Public School, we believe that every child is born with unique abilities, dreams, and possibilities. Our responsibility is to provide an environment where these possibilities are nurtured, talents are discovered, and aspirations are transformed into achievements.',
+    'Our vision is to build a school where learning inspires innovation, values shape character, and every child is empowered to create a better tomorrow. We believe that education should extend beyond textbooks and classrooms, encouraging students to explore, question, imagine, and develop the confidence to turn their ideas into reality.',
+    'We are committed to creating a progressive and inclusive learning environment that embraces innovation, modern educational practices, and meaningful experiences. Alongside academic excellence, we place equal importance on compassion, integrity, discipline, respect, and responsibility. We aspire to nurture individuals who are not only successful in their chosen fields but also thoughtful citizens who contribute positively to the world around them.',
+    'As Chairperson, I believe that the true strength of an educational institution lies in its ability to inspire young minds and prepare them for the opportunities and challenges of tomorrow. This vision can be achieved through the collective dedication of our educators, the trust of our parents, and the enthusiasm of our students.',
+    'To our dear students, always believe in your dreams and the power of your ideas. Be curious, embrace challenges, learn from every experience, and never stop striving to become the best version of yourself. Remember, every great achievement begins with a thought, a question, or the courage to take the first step.',
+    'Let us work together to create a future where education is meaningful, innovation is encouraged, and every child has the opportunity to shine.',
+    'With best wishes for a bright and inspiring future',
+  ],
+}
+
 export const director: Person = {
   name: 'Parveen Yadav',
   role: 'Director',

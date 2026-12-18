@@ -52,6 +52,11 @@
     }
   ],
   "campus": {
+    "chairperson-reena-yadav": {
+      "src": "/images/campus/chairperson-reena-yadav.webp",
+      "width": 600,
+      "height": 750
+    },
     "principal-shaveta-puri": {
       "src": "/images/campus/principal-shaveta-puri.webp",
       "width": 1260,
