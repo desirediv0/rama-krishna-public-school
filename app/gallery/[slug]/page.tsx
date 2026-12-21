@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
       <PageHero
         variant="plain"
         title={album.title}
-        text={`${album.year} · ${album.photos.length} photographs`}
+        text={`${album.year} · ${album.photos.length} ${album.photos.length === 1 ? 'photograph' : 'photographs'}`}
         crumbs={[{ label: 'Gallery', href: '/gallery' }, { label: album.title }]}
       />
       <Section className="pt-10 sm:pt-10 lg:pt-12">

@@ -29,6 +29,12 @@ export type BlockId = (typeof blocks)[number]['id']
 // once the school confirms, for example: 'graduation-ceremony': ['kilkari']
 export const albumBlocks: Record<string, BlockId[]> = {
   'annual-sports-meet-lakshya-block': ['lakshya'],
+  'art-and-craft-pragati-block': ['pragati'],
+  'game-stalls-pragati-block': ['pragati'],
+  'annual-sports-meet-pragati-block': ['pragati'],
+  'science-exhibition-pragati-block': ['pragati'],
+  'science-exhibition-srijan-block': ['srijan'],
+  'book-fair-srijan-block': ['srijan'],
   'ramgatha-kilkari-block': ['kilkari'],
 }
 
@@ -51,8 +57,8 @@ export const heroSlides = [
   { src: '/images/slider/sports-meet-winners-1.webp', caption: 'Annual Sports Meet winners' },
   { src: '/images/slider/teachers-and-staff.webp', caption: 'Our teachers and staff' },
   { src: '/images/slider/sports-meet-winners-2.webp', caption: 'Annual Sports Meet winners' },
-  { src: images.slider[7].src, caption: 'Life at Rama Krishna Public School' },
+  { src: '/images/slider/slide-8.webp', caption: 'Life at Rama Krishna Public School' },
   coverSlide('graduation-ceremony'),
-  { src: images.slider[0].src, caption: 'Students observing plants' },
+  { src: '/images/slider/slide-1.webp', caption: 'Students observing plants' },
   coverSlide('trash-to-trend-rampwalk'),
 ]
