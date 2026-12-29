@@ -60,7 +60,7 @@ export default async function Page({ params }: Props) {
             <div data-reveal>
               <Eyebrow>About this facility</Eyebrow>
               <h2 className="mt-3 text-3xl text-navy sm:text-4xl">{name}</h2>
-              <p className="mt-4 max-w-2xl leading-8 text-ink/80">{text}</p>
+              <p className="mt-4 max-w-2xl leading-8 text-ink/80 sm:text-lg">{text}</p>
               <p className="mt-2 text-sm text-muted">Photographs will be added soon.</p>
               <ButtonLink href="/contact" className="mt-6">
                 Plan a visit

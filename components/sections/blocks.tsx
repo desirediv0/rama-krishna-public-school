@@ -48,7 +48,7 @@ export function ImageTextSection({
         <div data-reveal className={cn(reverse && 'lg:order-2')}>
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="mt-3 text-3xl leading-tight text-navy sm:text-4xl">{title}</h2>
-          <div className="mt-4 space-y-4 leading-8 text-ink/80">{children}</div>
+          <div className="mt-4 space-y-4 leading-8 text-ink/80 sm:text-lg">{children}</div>
         </div>
         <div className={cn('relative', second && 'pb-12 sm:pr-16')}>
           <AnimatedImage {...main} className="aspect-4/3" />

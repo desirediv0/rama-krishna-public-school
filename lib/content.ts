@@ -10,6 +10,17 @@ export const aboutCampus = [
   'It is a beautiful and open campus which offers majestic views and a vibrant learning environment to its students and teachers. RKPS is a co-educational English-medium school which, with its plethora of infrastructural facilities and its dynamic staff, is providing quality education.',
 ]
 
+/** Home page welcome section, as supplied by the school. */
+export const welcome = {
+  eyebrow: 'Welcome to Rama Krishna Public School',
+  title: 'A Campus Where Learning Meets Excellence',
+  paragraphs: [
+    'Nestled in the serene surroundings of the Aravalli Hills, Rama Krishna Public School offers an inspiring and peaceful environment where education meets nature and modern infrastructure. Following the CBSE curriculum, the school is committed to providing quality education that promotes academic excellence, creativity, critical thinking and holistic development.',
+    'Our spacious, well-planned and student-friendly campus is equipped with modern facilities, including a fully air-conditioned campus, CCTV surveillance for enhanced safety and security, and elevator access to all floors for convenience and accessibility. Well-equipped science laboratories encourage practical learning, experimentation and scientific exploration, while the modern computer laboratory develops digital literacy and technological skills. Our well-stocked library provides a rich learning resource that nurtures reading habits, imagination and independent thinking.',
+    'With a perfect blend of modern amenities, a secure atmosphere and a nature-inspired setting, Rama Krishna Public School strives to nurture confident, responsible and future-ready learners.',
+  ],
+}
+
 export const vision =
   'Rama Krishna Public School aims to be an institution of excellence where sound ethical values, character, wisdom, leadership, service and academic achievement are encouraged in a safe and nurturing environment.'
 
@@ -60,7 +71,7 @@ export const curriculum = {
     'Computer Science',
   ],
   points: [
-    'The school curriculum is based on the CBSE pattern.',
+    'The school follows the CBSE curriculum.',
     'Yoga, meditation and a third language such as Sanskrit (for Grades VI–VIII) are an integral part of the school curriculum.',
     'Students are exposed to innovative pedagogy using e-learning, videos, smart boards and other latest technologies.',
     'The medium of instruction is English and the school provides education to both boys and girls.',

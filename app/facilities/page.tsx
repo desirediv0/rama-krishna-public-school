@@ -100,7 +100,7 @@ export default function Page() {
           <div id={group.id} className="scroll-mt-40">
             <SectionHeading eyebrow={group.label} title={group.title} />
           </div>
-          <p className="-mt-2 mb-8 max-w-2xl leading-8 text-ink/80">{group.text}</p>
+          <p className="-mt-2 mb-8 max-w-2xl leading-8 text-ink/80 sm:text-lg">{group.text}</p>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {group.items.map((item) => (
               <li key={item.slug} data-reveal>

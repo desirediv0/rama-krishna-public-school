@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/color-icons'
 import { ButtonLink, TextLink } from '@/components/ui/button'
 import { Container, Eyebrow } from '@/components/ui/section'
-import { aboutCampus, campusImages, clubs, curriculum, houses, principal, specialEducator, vision } from '@/lib/content'
+import { aboutCampus, campusImages, clubs, curriculum, houses, specialEducator, vision, welcome } from '@/lib/content'
 import { news } from '@/lib/news'
 import { repeatTo } from '@/lib/utils'
 import { band, heading } from './styles'
@@ -68,7 +68,7 @@ const highlights = [
   { value: '22', label: 'Classrooms', icon: School },
   { value: '6', label: 'Labs', icon: TestTubes },
   { value: '34,000+', label: 'Sq ft playground', icon: SoccerBall },
-  { value: '1:20', label: 'Teacher–section ratio', icon: Users },
+  { value: '1:20', label: 'Teacher–student ratio', icon: Users },
   { value: '4', label: 'School houses', icon: ShieldStar },
   { value: '7', label: 'Student clubs', icon: UsersThree },
   { value: 'AC', label: 'Campus', icon: AirVent },
@@ -101,16 +101,15 @@ export function Welcome() {
     <section className={band}>
       <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div data-reveal>
-          <Eyebrow>Welcome to our school</Eyebrow>
-          <h2 className={heading}>A warm welcome to Rama Krishna Public School</h2>
-          <p className="mt-5 leading-8 text-ink/80">{principal.message[0]}</p>
-          <p className="mt-3 leading-8 text-ink/80 max-sm:hidden">{principal.message[2]}</p>
-          <p className="mt-5 border-l-4 border-peacock pl-4 font-serif text-lg text-navy italic">“{principal.quote}”</p>
-          <p className="mt-2 pl-5 text-sm text-muted">
-            {principal.name}, {principal.role}
-          </p>
-          <ButtonLink href="/principals-message" className="mt-6">
-            Read More
+          <Eyebrow>{welcome.eyebrow}</Eyebrow>
+          <h2 className={heading}>{welcome.title}</h2>
+          <div className="mt-5 space-y-4 leading-8 text-ink/80 sm:text-lg">
+            {welcome.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
+          <ButtonLink href="/facilities" className="mt-7">
+            Explore Our Facilities
           </ButtonLink>
         </div>
         <div className="relative pb-14 sm:pb-20">
@@ -160,12 +159,12 @@ export function AboutCampus() {
         <div data-reveal>
           <Eyebrow>About our campus</Eyebrow>
           <h2 className={heading}>An open campus near the Aravalli Hills</h2>
-          <p className="mt-5 leading-8 text-ink/80">{aboutCampus[0]}</p>
-          <p className="mt-3 leading-8 text-ink/80">{aboutCampus[1]}</p>
+          <p className="mt-5 leading-8 text-ink/80 sm:text-lg">{aboutCampus[0]}</p>
+          <p className="mt-3 leading-8 text-ink/80 sm:text-lg">{aboutCampus[1]}</p>
         </div>
         <blockquote data-reveal className="mt-6 bg-white p-5 shadow-sm">
           <p className="text-[11px] font-extrabold tracking-widest text-peacock uppercase">Our vision</p>
-          <p className="mt-2 font-serif leading-relaxed text-navy">{vision}</p>
+          <p className="mt-2 font-serif leading-relaxed text-navy sm:text-lg">{vision}</p>
         </blockquote>
         <ButtonLink href="/about-campus" className="mt-6">
           Explore Campus
@@ -176,7 +175,7 @@ export function AboutCampus() {
 }
 
 const reasons = [
-  { icon: BookOpen, title: 'CBSE pattern', text: curriculum.points[0] },
+  { icon: BookOpen, title: 'CBSE curriculum', text: curriculum.points[0] },
   { icon: MonitorPlay, title: 'Technology in class', text: curriculum.points[2] },
   {
     icon: Flag,

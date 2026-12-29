@@ -32,7 +32,7 @@ export default function Page() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="text-3xl text-navy">{group.title}</h2>
-              <p className="mt-4 leading-8 text-ink/80">{group.text}</p>
+              <p className="mt-4 leading-8 text-ink/80 sm:text-lg">{group.text}</p>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <li key={item} className="border border-navy/25 bg-white px-4 py-2 text-sm font-bold text-navy">

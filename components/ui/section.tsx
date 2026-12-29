@@ -73,7 +73,9 @@ export function SectionHeading({
         <h2 className={cn('mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl', light ? 'text-white' : 'text-navy')}>
           {title}
         </h2>
-        {text && <p className={cn('mt-4 leading-relaxed', light ? 'text-white/75' : 'text-muted')}>{text}</p>}
+        {text && (
+          <p className={cn('mt-4 leading-relaxed sm:text-lg', light ? 'text-white/75' : 'text-muted')}>{text}</p>
+        )}
       </div>
       {action}
     </div>
@@ -82,7 +84,7 @@ export function SectionHeading({
 
 export function Prose({ paragraphs, className }: { paragraphs: string[]; className?: string }) {
   return (
-    <div className={cn('space-y-5 leading-8 text-ink/80', className)}>
+    <div className={cn('space-y-5 leading-8 text-ink/80 sm:text-lg', className)}>
       {paragraphs.map((text) => (
         <p key={text}>{text}</p>
       ))}

@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/metadata'
 
 export const metadata = pageMeta(
   'Curriculum & Circulars',
-  'CBSE-pattern curriculum, school circulars and academic documents.',
+  'CBSE curriculum, school circulars and academic documents.',
   '/curriculum',
 )
 
@@ -35,7 +35,7 @@ export default function Page() {
         <h2 className="mt-14 text-3xl text-navy">Course structure</h2>
         <ul className="mt-6 space-y-3">
           {curriculum.points.map((point) => (
-            <li key={point} className="flex gap-3 leading-7 text-ink/80">
+            <li key={point} className="flex gap-3 leading-7 text-ink/80 sm:text-lg">
               <Check aria-hidden className="mt-1.5 size-4 shrink-0 text-navy" /> {point}
             </li>
           ))}

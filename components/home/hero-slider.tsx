@@ -68,9 +68,9 @@ export function HeroSlider({ slides, inset }: { slides: Slide[]; inset: string }
         <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.12 }}>
           <motion.p
             variants={rise}
-            className="inline-flex items-center gap-2 bg-white px-4 py-2 text-xs font-extrabold tracking-widest text-navy uppercase"
+            className="inline-flex items-center gap-2.5 bg-white px-5 py-2.5 text-sm font-extrabold tracking-widest text-navy uppercase sm:px-6 sm:py-3 sm:text-base"
           >
-            <GraduationCap aria-hidden className="size-4" /> Admission Open {site.session}
+            <GraduationCap aria-hidden className="size-5" /> Admission Open {site.session}
           </motion.p>
           <motion.h1 variants={rise} className="mt-5 text-[2.6rem] leading-[1.05] sm:text-6xl xl:text-[4rem]">
             Where curiosity grows into <em className="text-amber-300">confidence</em>
@@ -106,17 +106,21 @@ export function HeroSlider({ slides, inset }: { slides: Slide[]; inset: string }
             />
           </div>
           <motion.div
-            className="absolute bottom-4 left-0 w-60 bg-white p-5 text-ink shadow-2xl"
+            className="absolute bottom-4 left-0 bg-white p-5 text-ink shadow-2xl"
             animate={reduced ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           >
             <p className="text-[11px] font-extrabold tracking-widest text-peacock uppercase">Session {site.session}</p>
-            <p className="mt-1 font-serif text-xl leading-snug text-navy">No Admission Charges, No Annual Charges</p>
+            <p className="mt-1 font-serif text-xl leading-snug whitespace-nowrap text-navy">
+              No Admission Charges,
+              <br />
+              No Annual Charges
+            </p>
             <p className="mt-2 text-xs text-muted">Pay only composite fees.</p>
           </motion.div>
           <p className="absolute top-10 left-2 border border-white/30 bg-navy-dark/70 px-4 py-3 text-center backdrop-blur-sm">
             <span className="block font-serif text-2xl">CBSE</span>
-            <span className="text-[11px] text-white/75">pattern curriculum</span>
+            <span className="text-[11px] text-white/75">curriculum</span>
           </p>
         </motion.div>
       </Container>

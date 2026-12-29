@@ -33,8 +33,8 @@ export default function Page() {
           <div data-reveal>
             <Eyebrow>School prospectus</Eyebrow>
             <h2 className="mt-3 text-3xl text-navy sm:text-4xl">Get to know the school</h2>
-            <p className="mt-4 leading-8 text-ink/80">{aboutCampus[0]}</p>
-            <p className="mt-4 border-l-4 border-peacock pl-5 leading-7 text-ink/80 italic">{vision}</p>
+            <p className="mt-4 leading-8 text-ink/80 sm:text-lg">{aboutCampus[0]}</p>
+            <p className="mt-4 border-l-4 border-peacock pl-5 leading-7 text-ink/80 italic sm:text-lg">{vision}</p>
             {!pageDocuments['/prospectus'] && (
               <p className="mt-4 text-sm text-muted">
                 The downloadable prospectus is not online yet. The admissions office will share it on request.

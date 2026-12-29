@@ -17,7 +17,7 @@ const highlights = [
   { icon: School, title: '22 classrooms', text: 'Open, bright spaces around a central courtyard.' },
   { icon: Library, title: '5,000+ books', text: 'A library of fact, fiction and reference that keeps growing.' },
   { icon: MonitorPlay, title: 'Smart classes', text: 'Technology that makes lessons interactive.' },
-  { icon: BookOpen, title: 'CBSE pattern', text: 'English medium, co-educational.' },
+  { icon: BookOpen, title: 'CBSE curriculum', text: 'English medium, co-educational.' },
 ]
 
 export default function Page() {

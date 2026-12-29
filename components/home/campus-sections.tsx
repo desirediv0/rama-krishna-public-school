@@ -165,7 +165,7 @@ export function ExploreCampus() {
           <div data-reveal className="self-end lg:col-span-5 lg:pl-8">
             <Eyebrow>Explore our campus</Eyebrow>
             <h2 className={heading}>Open grounds, bright corridors, room to grow</h2>
-            <p className="mt-4 leading-8 text-ink/80">
+            <p className="mt-4 leading-8 text-ink/80 sm:text-lg">
               Walk through our classrooms, courtyard and playground in the school video, or visit us during office
               hours.
             </p>
